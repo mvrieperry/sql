@@ -11,7 +11,6 @@ SELECT
 product_name || ', ' || product_size|| ' (' || product_qty_type || ')'
 FROM product
 
-
 But wait! The product table has some bad data (a few NULL values). 
 Find the NULLs and then using COALESCE, replace the NULL with a blank for the first column with
 nulls, and 'unit' for the second column with nulls. 
@@ -21,7 +20,12 @@ The `||` values concatenate the columns into strings.
 Edit the appropriate columns -- you're making two edits -- and the NULL rows will be fixed. 
 All the other rows will remain the same. */
 
-
+SELECT
+    product_name || ', ' || 
+	COALESCE(product_size, '') || ' ('  || 
+	COALESCE(product_qty_type, 'unit') || ')'
+	as coalsced_items
+FROM product
 
 
 --Windowed Functions
