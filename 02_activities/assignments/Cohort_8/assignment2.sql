@@ -25,7 +25,7 @@ SELECT
 	COALESCE(product_size, '') || ' ('  || 
 	COALESCE(product_qty_type, 'unit') || ')'
 	as coalsced_items
-FROM product
+FROM product;
 
 
 --Windowed Functions
@@ -38,17 +38,59 @@ each new market date for each customer, or select only the unique market dates p
 (without purchase details) and number those visits. 
 HINT: One of these approaches uses ROW_NUMBER() and one uses DENSE_RANK(). */
 
+SELECT DISTINCT
+    customer_id,
+	market_date,
+    ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY market_date ASC) AS visit_rank
+FROM customer_purchases
+GROUP BY market_date
+ORDER BY customer_id, market_date ASC;
 
 
 /* 2. Reverse the numbering of the query from a part so each customer’s most recent visit is labeled 1, 
 then write another query that uses this one as a subquery (or temp table) and filters the results to 
 only the customer’s most recent visit. */
 
+--query1
+SELECT DISTINCT
+    customer_id,
+	market_date,
+    ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY market_date DESC) AS visit_rank
+FROM customer_purchases
+GROUP BY market_date
+ORDER BY customer_id, market_date DESC;
+
+--query2
+SELECT
+  customer_id,
+  market_date,
+  visit_rank
+FROM (
+  SELECT
+    customer_id,
+    market_date,
+    ROW_NUMBER() OVER (
+      PARTITION BY customer_id
+      ORDER BY market_date DESC
+    ) AS visit_rank
+  FROM customer_purchases
+) AS ranked_visits
+WHERE visit_rank = 1
+ORDER BY customer_id;
 
 
 /* 3. Using a COUNT() window function, include a value along with each row of the 
 customer_purchases table that indicates how many different times that customer has purchased that product_id. */
 
+SELECT
+    customer_id,
+    product_id,
+    transaction_time,
+    COUNT(*) OVER (
+        PARTITION BY customer_id, product_id
+    ) AS times_customer_bought_product
+FROM customer_purchases
+ORDER BY customer_id, product_id, transaction_time;
 
 
 -- String manipulations
@@ -63,6 +105,8 @@ Remove any trailing or leading whitespaces. Don't just use a case statement for 
 
 Hint: you might need to use INSTR(product_name,'-') to find the hyphens. INSTR will help split the column. */
 
+SELECT 
+FROM customer_purchases 
 
 
 /* 2. Filter the query to show any product_size value that contain a number with REGEXP. */
