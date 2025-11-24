@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="farmersmarket.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="7306"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="booth" custom_title="0" dock_id="2" table="4,5:mainbooth"/><dock_state state="000000ff00000000fd00000001000000020000025a0000024afc0100000002fb000000160064006f0063006b00420072006f007700730065003101000000000000025a0000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000ffffffff0000010100ffffff0000025a0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">-- SECTION 2--
+
+--SELECT 
+--1
+/*SELECT * 
+FROM customer
+--2
+SELECT *
+FROM customer
+ORDER BY customer_last_name, customer_first_name
+LIMIT 10
+
+-WHERE 
+--1
+SELECT * 
+FROM customer_purchases
+	WHERE customer_id = 4 OR customer_id = 9
+--2
+SELECT cp.*, (quantity * cost_to_customer_per_qty) AS price
+FROM customer_purchases cp
+WHERE customer_id BETWEEN 8 AND 10
+
+--CASE
+--1
+SELECT 
+    product_id, 
+    product_name,
+    CASE 
+        WHEN product_qty_type = 'unit' THEN 'unit'
+        ELSE 'bulk'
+    END AS prod_qty_type_condensed
+FROM product 
+--2
+SELECT 
+    product_id, 
+    product_name,
+    CASE 
+        WHEN product_qty_type = 'unit' THEN 'unit'
+        ELSE 'bulk'
+    END AS prod_qty_type_condensed,
+	CASE 
+        WHEN lower(product_name) LIKE '%pepper%' THEN 1
+        ELSE 0
+    END AS pepper_flag
+FROM product
+
+--JOIN
+--1
+SELECT *
+FROM vendor
+	INNER JOIN vendor_booth_assignments USING(vendor_id)
+ORDER BY vendor_name, market_date
+
+ 
+ --SECTION 3--
+ 
+ --AGGREGATE
+ --1 
+SELECT vendor_name, COUNT(market_date) as rent_count
+FROM vendor
+	INNER JOIN vendor_booth_assignments USING(vendor_id)
+GROUP BY vendor_name
+ORDER BY rent_count DESC
+ 
+ --2
+SELECT 
+    c.customer_id,
+    c.customer_first_name,
+    c.customer_last_name,
+    SUM(cp.quantity * cp.cost_to_customer_per_qty) AS total_spent
+FROM customer c
+JOIN customer_purchases cp USING (customer_id)
+GROUP BY 
+    c.customer_id,
+    c.customer_first_name,
+    c.customer_last_name
+HAVING total_spent &gt; 2000
+ORDER BY 
+    c.customer_last_name,
+    c.customer_first_name
+*/
+-- TEMP TABLE
+--1 
+CREATE TABLE temp.new_vendor AS
+SELECT *
+FROM vendor
+
+INSERT INTO temp.new_vendor (
+    vendor_id,
+    vendor_name,
+    vendor_type,
+    vendor_owner_first_name,
+    vendor_owner_last_name
+)
+VALUES (
+    10,
+    'Thomass Superfood Store',
+    'Fresh Focused',
+    'Thomas',
+    'Rosenthal'
+)
+
+
+
+
+
+ 
+
+</sql><sql name="assignment1.sql" filename="/Users/mperry/Desktop/DSI_machine_learning_course/sql_assignment1/sql/02_activities/assignments/Cohort_8/assignment1.sql">-- Reference to file &quot;/Users/mperry/Desktop/DSI_machine_learning_course/sql_assignment1/sql/02_activities/assignments/Cohort_8/assignment1.sql&quot; (not supported by this version) --</sql><current_tab id="1"/></tab_sql></sqlb_project>

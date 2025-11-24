@@ -54,7 +54,7 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-Your answer...
+In my ERD diagram I have proposed 2 different architectures for the CUSTOMER_ADDRESS table. One that retains changes would be type 1 (slowly changing dimension) which means that when the data is updated it overwrites data in the table. However, in type 2, I've added a start and end date for a customer address so that when new address data is added, a new start and end date will append new records, NOT overwrite the customer address data. 
 ```
 
 ***
